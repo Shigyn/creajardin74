@@ -85,3 +85,64 @@ form .btn { justify-self: start; }
 }
 @media (max-width: 520px) { form { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+/* pages */
+figure { margin: 0; }
+.cadre { position: relative; overflow: hidden; border-radius: 18px; }
+.cadre img { border-radius: 0; }
+.exemple { position: absolute; right: 12px; bottom: 12px; z-index: 2; padding: 5px 12px; border-radius: 999px; background: rgba(12, 31, 18, .84); color: #fff; font-size: 14px; line-height: 1.3; }
+figcaption { margin-top: 10px; font-weight: 500; }
+.tete nav a[aria-current], .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.menu { display: none; }
+.ouverture.courte { min-height: min(72svh, 620px); }
+.tete { z-index: 3; }
+.ouverture.courte picture::after { background: linear-gradient(0deg, rgba(12, 31, 18, .88) 6%, rgba(12, 31, 18, .56) 52%, rgba(12, 31, 18, .3) 78%, rgba(12, 31, 18, .62)); }
+.courte h1 { font-size: clamp(44px, 7vw, 94px); }
+.suite { padding: clamp(60px, 8vw, 112px) 0; }
+.suite .env { display: grid; gap: clamp(44px, 6vw, 84px); }
+.rangee { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(26px, 5vw, 76px); align-items: center; }
+.rangee.inverse figure { order: 2; }
+.rangee.inverse { grid-template-columns: 1fr 1.2fr; }
+.rangee img { aspect-ratio: 3 / 2; }
+.rangee h3 { font-size: clamp(30px, 3.2vw, 42px); }
+.rangee p { margin-top: 14px; max-width: 42ch; color: var(--gris); }
+.prix { padding: clamp(54px, 7vw, 92px) 0; background: var(--sapin); color: #fff; }
+.prix-grille { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px clamp(30px, 6vw, 90px); align-items: center; }
+.prix p { margin-top: 18px; max-width: 42ch; color: #cfe0cf; }
+.prix ul { display: grid; gap: 12px; list-style: none; font: 500 22px/1.3 var(--titre); }
+.ponctuel { padding: clamp(60px, 8vw, 104px) 0; background: var(--brume); }
+.ponctuel p { margin-top: 16px; max-width: 56ch; color: var(--gris); }
+.creation h2 { max-width: 16ch; }
+.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: clamp(28px, 4vw, 48px); }
+.cartes a { text-decoration: none; }
+.cartes img { aspect-ratio: 4 / 5; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.cartes a:hover img { transform: scale(1.04); }
+.cartes h3 { margin: 18px 0 4px; }
+.cartes a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.creation :focus-visible, .prix :focus-visible { outline-color: #fff; }
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 18px; }
+.galerie img { height: clamp(220px, 27vw, 360px); }
+.appel { padding: clamp(54px, 7vw, 96px) 0; }
+.appel .env { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px 40px; }
+.devis figure { margin-top: 28px; }
+.devis .cadre img { aspect-ratio: 4 / 3; }
+.devis-grille { align-items: start; }
+.pied-liens { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.pied-liens a { text-underline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .tete { gap: 14px; }
+  .menu { display: block; }
+  .menu summary { display: grid; place-items: center; min-height: 44px; padding: 0 6px; font-weight: 600; cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu div { position: absolute; left: 12px; right: 12px; top: 74px; display: grid; padding: 12px 24px 18px; border-radius: 18px; background: #fff; color: var(--sapin); }
+  .menu div a { padding: 12px 0; font: 700 24px/1.1 var(--titre); text-decoration: none; }
+  .ouverture-texte { z-index: 0; }
+  .rangee, .rangee.inverse, .prix-grille, .cartes { grid-template-columns: 1fr; }
+  .rangee.inverse figure { order: 0; }
+  .cartes img { aspect-ratio: 4 / 3; }
+  .galerie { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .galerie img { height: 190px; }
+  .galerie .exemple { display: none; }
+  .ouverture .exemple { top: 84px; bottom: auto; }
+}
+@media (max-width: 520px) { .tete { padding: 16px 16px; } .marque { font-size: 23px; } .tete .petit { padding: 0 14px; } }
